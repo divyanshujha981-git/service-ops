@@ -7,9 +7,11 @@ import {
     CLIENT_BOOKING_PAGE,
     CLIENT_DASHBOARD_PAGE, CLIENT_LOGIN_PAGE,
     CLIENT_REGISTER_PAGE,
-    CLIENT_SERVICES_PAGE
+    CLIENT_SERVICES_PAGE,
+    CLIENT_SERVICE_DETAILS_PAGE, CLIENT_NEW_BOOKING_PAGE
 } from "./client/helper/constants.ts";
 import {
+    ADMIN_ADD_SERVICES_PAGE,
     ADMIN_BOOKINGS_PAGE,
     ADMIN_DASHBOARD_PAGE,
     ADMIN_LOGIN_PAGE,
@@ -21,30 +23,13 @@ import {AdminLayout} from "./admin/components/AdminLayout.tsx";
 import {AdminDashboardPage} from "./admin/dashboard/adminDashboard.tsx";
 import {AdminServicePage} from "./admin/servicePage/adminServicePage.tsx";
 import {AdminBookingPage} from "./admin/bookingPage/adminBookingPage.tsx";
+import {ClientDashboardPage} from "./client/dashboard/clientDashboardPage.tsx";
+import {ClientServicePage} from "./client/servicePage/clientServicePage.tsx";
+import {ClientBookingsPage} from "./client/bookingPage/clientBookingPage.tsx";
+import {ClientServiceDetailsPage} from "./client/serviceDetails/clientServiceDetails.tsx";
+import {ClientNewBookingPage} from "./client/newBooking/clientNewBooking.tsx";
+import {AdminAddServicePage} from "./admin/addService/AdminAddServicePage.tsx";
 
-// --- Page Components ---
-const DashboardPage = () => (
-    <div>
-      <h2 className="text-2xl font-semibold mb-2">Welcome back, Priya</h2>
-      <p className="text-gray-500 mb-6">
-        Track your active work and appointments and schedule new technical sessions.
-      </p>
-    </div>
-);
-
-const BrowseServicesPage = () => (
-    <div>
-      <h2 className="text-2xl font-semibold mb-2">Browse Services</h2>
-      <p className="text-gray-500">Explore our catalog of services.</p>
-    </div>
-);
-
-const MyBookingsPage = () => (
-    <div>
-      <h2 className="text-2xl font-semibold mb-2">My Bookings</h2>
-      <p className="text-gray-500">View and manage your bookings.</p>
-    </div>
-);
 
 
 
@@ -58,9 +43,11 @@ const App= () => {
             <Route path={CLIENT_LOGIN_PAGE} element={<LoginPage />} />
             <Route element={<ClientLayout />}>
                 <Route index element={<Navigate to={CLIENT_DASHBOARD_PAGE} replace />} />
-                <Route path={CLIENT_DASHBOARD_PAGE} element={<DashboardPage />} />
-                <Route path={CLIENT_SERVICES_PAGE} element={<BrowseServicesPage />} />
-                <Route path={CLIENT_BOOKING_PAGE} element={<MyBookingsPage />} />
+                <Route path={CLIENT_DASHBOARD_PAGE} element={<ClientDashboardPage />} />
+                <Route path={CLIENT_SERVICES_PAGE} element={<ClientServicePage />} />
+                <Route path={CLIENT_SERVICE_DETAILS_PAGE} element={<ClientServiceDetailsPage />} />
+                <Route path={CLIENT_BOOKING_PAGE} element={<ClientBookingsPage />} />
+                <Route path={CLIENT_NEW_BOOKING_PAGE} element={<ClientNewBookingPage />} />
             </Route>
 
 
@@ -72,6 +59,7 @@ const App= () => {
                 <Route path={ADMIN_DASHBOARD_PAGE} element={<AdminDashboardPage />} />
                 <Route path={ADMIN_SERVICES_PAGE} element={<AdminServicePage />} />
                 <Route path={ADMIN_BOOKINGS_PAGE} element={<AdminBookingPage />} />
+                <Route path={ADMIN_ADD_SERVICES_PAGE} element={<AdminAddServicePage />} />
             </Route>
 
         </Routes>

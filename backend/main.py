@@ -6,6 +6,7 @@ from config import settings
 from constants import APP_TITLE, APP_VERSION, API_V1_PREFIX
 from exceptions import http_exception_handler, validation_exception_handler
 from routers import bookings
+import uvicorn
 
 
 def create_app() -> FastAPI:
@@ -35,3 +36,6 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)
