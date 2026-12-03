@@ -6,7 +6,7 @@ from constants import UserRole
 
 def reset_password():
     db = SessionLocal()
-    email = "jane@example.com"  # Change this to the exact email in your DB
+    email = "admin@bookingsystem.com"  # Change this to the exact email in your DB
     new_password = "password123"  # This will be your new password
 
     print(f"Looking for user: {email}...")
