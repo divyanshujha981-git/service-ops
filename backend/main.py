@@ -9,6 +9,10 @@ from routers import bookings
 import uvicorn
 
 
+@app.get("/")
+async def read_root():
+    return {"message": "Hello World"}
+
 def create_app() -> FastAPI:
     app = FastAPI(title=APP_TITLE, version=APP_VERSION)
 
